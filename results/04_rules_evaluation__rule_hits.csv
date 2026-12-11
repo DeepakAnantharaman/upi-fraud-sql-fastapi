@@ -1,0 +1,7 @@
+rule,hits,fraud_hits
+new device + big amount,181,181
+night + new receiver + big amount,56,56
+3+ payments in 10 minutes,101,100
+amount 5x usual,365,283
+mule person account (6+ senders),225,201
+blocklisted receiver,18,18

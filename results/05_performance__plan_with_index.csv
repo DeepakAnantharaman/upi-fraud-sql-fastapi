@@ -1,0 +1,3 @@
+id,parent,notused,detail
+3,0,0,USE TEMP B-TREE FOR count(DISTINCT)
+6,0,0,SEARCH transactions USING INDEX idx_txn_payee_ts (payee_id=? AND txn_ts>?)

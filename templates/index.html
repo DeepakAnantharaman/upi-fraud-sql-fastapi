@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UPI Fraud SQL Dashboard</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><div class="wrap bar"><b>UPI Fraud Detection in SQL</b>
+<nav><button data-tab="dash" class="on">Dashboard</button><button data-tab="pay">Payments</button><button data-tab="sql">SQL playground</button></nav></div></header>
+<main class="wrap">
+<section id="dash"></section>
+<section id="pay" hidden>
+  <div class="card filters">
+    <select id="f-decision"><option value="">All decisions</option><option>DECLINE</option><option>STEP_UP</option><option>APPROVE</option></select>
+    <input id="f-q" placeholder="Customer ID or UPI ID">
+    <label class="chk"><input type="checkbox" id="f-missed"> Missed fraud only</label>
+    <button id="f-go" class="p">Search</button>
+  </div>
+  <div class="card scroll"><table id="pay-table"></table></div>
+  <div class="pager"><button id="prev">Previous</button><span id="page-info"></span><button id="next">Next</button></div>
+</section>
+<section id="sql" hidden>
+  <div class="card">
+    <p class="mut">Read-only. One SELECT or WITH query. Tables: customers, devices, payees, transactions, blocklist, audit_log. Views: v_txn_features, v_decisions.</p>
+    <textarea id="sql-box" rows="5" spellcheck="false"></textarea>
+    <div class="row"><button id="sql-run" class="p">Run query</button><span class="mut">Examples:</span>
+      <button class="ex" data-q="SELECT decision, COUNT(*) AS payments FROM v_decisions GROUP BY decision">Decisions</button>
+      <button class="ex" data-q="SELECT p.upi_id, COUNT(DISTINCT t.customer_id) AS senders, ROUND(SUM(t.amount)) AS total FROM transactions t JOIN payees p ON p.payee_id = t.payee_id GROUP BY p.payee_id ORDER BY senders DESC LIMIT 10">Top receivers</button>
+      <button class="ex" data-q="SELECT txn_id, txn_ts, amount, risk_score, decision FROM v_decisions WHERE decision = 'DECLINE' ORDER BY amount DESC LIMIT 10">Biggest declines</button></div>
+  </div>
+  <div id="sql-msg"></div>
+  <div class="card scroll" id="sql-out" hidden><table id="sql-table"></table></div>
+</section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

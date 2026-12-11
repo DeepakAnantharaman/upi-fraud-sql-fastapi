@@ -1,0 +1,11 @@
+value_rank,upi_id,payee_type,txns,distinct_senders,total_value
+1,user0882@fakebank,person,44,20,767700.0
+2,user0597@fakebank,person,48,32,664000.0
+3,user0875@fakebank,person,29,16,514500.0
+4,user0781@fakebank,person,27,17,481300.0
+5,user0586@fakebank,person,35,27,479000.0
+6,user0673@fakebank,person,28,16,459900.0
+7,user0474@fakebank,person,30,23,453000.0
+8,user0433@fakebank,person,27,20,435000.0
+9,user0957@fakebank,person,28,22,424600.0
+10,user0739@fakebank,person,22,17,327600.0

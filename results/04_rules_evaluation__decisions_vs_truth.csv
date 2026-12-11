@@ -1,0 +1,4 @@
+decision,payments,really_fraud,genuine
+DECLINE,294,294,0
+STEP_UP,90,66,24
+APPROVE,20037,61,19976

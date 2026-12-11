@@ -1,0 +1,2 @@
+caught_fraud,false_alarms,missed_fraud,correctly_approved,precision_pct,recall_pct,false_alarm_rate_pct
+360,24,61,19976,93.8,85.5,0.12

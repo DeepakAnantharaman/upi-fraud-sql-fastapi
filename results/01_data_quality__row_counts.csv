@@ -1,0 +1,7 @@
+table_name,row_count
+customers,1000
+devices,1040
+payees,1000
+transactions,20421
+blocklist,5
+audit_log,5
